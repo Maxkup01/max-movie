@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MAX MOVIE | Admin</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                <h2>MAX <span>MOVIE</span></h2>
+                <p>ADMIN PANEL</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <p class="menu-label">MAIN MENU</p>
+
+                <button class="menu-item active" data-page="dashboard">
+                    <span>▦</span>
+                    Dashboard
+                </button>
+
+                <button class="menu-item" data-page="movies">
+                    <span>🎬</span>
+                    จัดการภาพยนตร์
+                </button>
+
+                <button class="menu-item" data-page="episodes">
+                    <span>▤</span>
+                    จัดการตอน
+                </button>
+
+                <button class="menu-item" data-page="hero">
+                    <span>🖼</span>
+                    จัดการ Hero
+                </button>
+
+                <p class="menu-label">SYSTEM</p>
+
+                <button class="menu-item" data-page="data">
+                    <span>▣</span>
+                    จัดการข้อมูล
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html">← กลับหน้าหลัก</a>
+                <p>MAX MOVIE ADMIN v1.0</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h1 id="page-title">Dashboard</h1>
+                    <p>ยินดีต้อนรับสู่ระบบจัดการ MAX MOVIE</p>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <h3>Administrator</h3>
+                        <p>ผู้ดูแลระบบ</p>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD PAGE -->
+            <section class="admin-page active" id="dashboard-page">
+
+                <div class="welcome-section">
+                    <h2>ภาพรวมระบบ</h2>
+                    <p>จัดการข้อมูลเว็บไซต์ MAX MOVIE ของคุณได้จากที่นี่</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>ภาพยนตร์ทั้งหมด</p>
+                        <h2 id="total-movies">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>จำนวนตอนทั้งหมด</p>
+                        <h2 id="total-episodes">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Hero ปัจจุบัน</p>
+                        <h2 id="current-hero">-</h2>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-panel">
+                    <h2>เริ่มต้นจัดการเว็บไซต์</h2>
+
+                    <p>
+                        เลือกเมนูทางด้านซ้ายเพื่อจัดการข้อมูลภาพยนตร์
+                        ตอน และหน้าแสดงผลหลักของเว็บไซต์
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- MOVIES PAGE -->
+            <!-- MOVIES PAGE -->
+            <section class="admin-page" id="movies-page">
+            
+                <div class="movies-header">
+            
+                    <div>
+                        <h2>รายการภาพยนตร์</h2>
+                        <p>จัดการข้อมูลภาพยนตร์ทั้งหมดในเว็บไซต์</p>
+                    </div>
+            
+                    <button class="add-movie-btn" id="add-movie-btn">
+                        + เพิ่มภาพยนตร์
+                    </button>
+            
+                </div>
+            
+                <!-- MOVIE TABLE -->
+                <div class="movie-table-wrapper">
+            
+                    <table class="movie-table">
+            
+                        <thead>
+                            <tr>
+                                <th>ภาพยนตร์</th>
+                                <th>หมวดหมู่</th>
+                                <th>จำนวนตอน</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+            
+                        <tbody id="admin-movie-list">
+            
+                            <!-- JavaScript จะสร้างรายการหนังตรงนี้ -->
+            
+                        </tbody>
+            
+                    </table>
+            
+                </div>
+            
+            </section>
+            
+            
+            <!-- MOVIE MODAL -->
+            <div class="movie-modal-overlay" id="movie-modal">
+            
+                <div class="movie-modal">
+            
+                    <div class="movie-modal-header">
+            
+                        <div>
+                            <h2 id="movie-modal-title">เพิ่มภาพยนตร์</h2>
+                            <p>กรอกข้อมูลภาพยนตร์ที่ต้องการจัดการ</p>
+                        </div>
+            
+                        <button class="modal-close-btn" id="close-movie-modal">
+                            &times;
+                        </button>
+            
+                    </div>
+            
+            
+                    <form id="movie-form">
+            
+                        <div class="form-group">
+            
+                            <label for="movie-title">ชื่อภาพยนตร์</label>
+            
+                            <input type="text" id="movie-title" placeholder="เช่น Demon Slayer" required>
+            
+                        </div>
+            
+            
+                        <div class="form-group">
+            
+                            <label for="movie-category">หมวดหมู่</label>
+            
+                            <select id="movie-category" required>
+            
+                                <option value="">เลือกหมวดหมู่</option>
+                                <option value="ถูกใจคุณแน่">ถูกใจคุณแน่</option>
+                                <option value="อนิเมะ">อนิเมะ</option>
+            
+                            </select>
+            
+                        </div>
+            
+            
+                        <div class="form-group">
+            
+                            <label for="movie-thumbnail">ที่อยู่รูปภาพ (Image Path)</label>
+            
+                            <input type="text" id="movie-thumbnail" placeholder="assets/img/banner/movie.png" required>
+            
+                            <small>ใส่ Path ของรูปภาพที่มีอยู่ในโปรเจกต์</small>
+            
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="movie-preview">วิดีโอตัวอย่าง (Preview Video Path)</label>
+
+                            <input type="text" id="movie-preview" placeholder="assets/video/movie-hero.mp4" required>
+
+                            <small>ใส่ Path ของวิดีโอตัวอย่างที่มีอยู่ในโปรเจกต์</small>
+
+                        </div>
+
+            
+            
+                        <div class="form-group">
+            
+                            <label for="movie-description">รายละเอียดภาพยนตร์</label>
+            
+                            <textarea id="movie-description" rows="4" placeholder="รายละเอียดของภาพยนตร์..."></textarea>
+            
+                        </div>
+            
+            
+                        <div class="movie-modal-actions">
+            
+                            <button type="button" class="cancel-btn" id="cancel-movie-modal">
+                                ยกเลิก
+                            </button>
+            
+                            <button type="submit" class="save-movie-btn">
+                                บันทึกข้อมูล
+                            </button>
+            
+                        </div>
+            
+                    </form>
+            
+                </div>
+            
+            </div>
+
+
+
+            <!-- EPISODES PAGE -->
+            <!-- EPISODES PAGE -->
+            <section class="admin-page" id="episodes-page">
+            
+                <div class="movies-header">
+            
+                    <div>
+                        <h2>จัดการตอน</h2>
+                        <p>เลือกภาพยนตร์เพื่อจัดการรายการตอน</p>
+                    </div>
+            
+                    <button class="add-movie-btn" id="add-episode-btn">
+                        + เพิ่มตอน
+                    </button>
+            
+                </div>
+            
+                <!-- MOVIE SELECT -->
+                <div class="episode-select-wrapper">
+            
+                    <label for="episode-movie-select">
+                        เลือกภาพยนตร์
+                    </label>
+            
+                    <select id="episode-movie-select">
+                        <option value="">เลือกภาพยนตร์</option>
+                    </select>
+            
+                </div>
+            
+                <!-- EPISODE TABLE -->
+                <div class="movie-table-wrapper">
+            
+                    <table class="movie-table">
+            
+                        <thead>
+                            <tr>
+                                <th>ชื่อตอน</th>
+                                <th>ระยะเวลา</th>
+                                <th>วิดีโอ</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+            
+                        <tbody id="admin-episode-list">
+                        </tbody>
+            
+                    </table>
+            
+                </div>
+            
+            </section>
+            
+            
+            <!-- EPISODE MODAL -->
+            <div class="movie-modal-overlay" id="episode-modal">
+            
+                <div class="movie-modal">
+            
+                    <div class="movie-modal-header">
+            
+                        <div>
+                            <h2 id="episode-modal-title">เพิ่มตอน</h2>
+                            <p>กรอกข้อมูลตอนของภาพยนตร์</p>
+                        </div>
+            
+                        <button class="modal-close-btn" id="close-episode-modal">
+                            &times;
+                        </button>
+            
+                    </div>
+            
+                    <form id="episode-form">
+            
+                        <div class="form-group">
+            
+                            <label for="episode-title">ชื่อตอน</label>
+            
+                            <input type="text" id="episode-title" placeholder="เช่น ตอนที่ 1 — จุดเริ่มต้น" required>
+            
+                        </div>
+            
+                        <div class="form-group">
+            
+                            <label for="episode-duration">ระยะเวลา</label>
+            
+                            <input type="text" id="episode-duration" placeholder="เช่น 24 นาที" required>
+            
+                        </div>
+            
+                        <div class="form-group">
+            
+                            <label for="episode-description">รายละเอียดตอน</label>
+            
+                            <textarea id="episode-description" rows="4" placeholder="รายละเอียดของตอน..."></textarea>
+            
+                        </div>
+            
+                        <div class="form-group">
+            
+                            <label for="episode-video">ที่อยู่วิดีโอ (Video Path)</label>
+            
+                            <input type="text" id="episode-video" placeholder="assets/video/episode-01.mp4" required>
+            
+                            <small>ใส่ Path ของวิดีโอที่มีอยู่ในโปรเจกต์</small>
+            
+                        </div>
+            
+                        <div class="movie-modal-actions">
+            
+                            <button type="button" class="cancel-btn" id="cancel-episode-modal">
+                                ยกเลิก
+                            </button>
+            
+                            <button type="submit" class="save-movie-btn">
+                                บันทึกตอน
+                            </button>
+            
+                        </div>
+            
+                    </form>
+            
+                </div>
+            
+            </div>
+
+
+
+            <!-- HERO PAGE -->
+            <section class="admin-page" id="hero-page">
+                <div class="page-placeholder">
+                    <h2>จัดการ Hero</h2>
+                    <p>ตั้งค่าภาพยนตร์หลักบนหน้าแรกได้จากส่วนนี้</p>
+                </div>
+            </section>
+
+
+            <!-- DATA PAGE -->
+            <section class="admin-page" id="data-page">
+                <div class="page-placeholder">
+                    <h2>จัดการข้อมูล</h2>
+                    <p>สำรองและนำเข้าข้อมูลเว็บไซต์ได้จากส่วนนี้</p>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+
+</html>

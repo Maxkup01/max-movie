@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MAX MOVIE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <!-- PROFILE SELECTION -->
+    <section class="profile-screen" id="profile-screen">
+        <div class="profile-panel">
+            <h1>ใครกำลังรับชม?</h1>
+    
+            <button class="profile-option" id="profile-select">
+                <img src="https://media1.tenor.com/m/Hh_rXuLj3jAAAAAC/hmph-anime-girl-tsundere-anime.gif" alt="Profile">
+                <span>My Profile</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="#" class="logo-link">
+            <div class="logo">MAX MOVIE</div>
+        </a>
+
+        <nav class="nav-menu">
+            <button class="nav-btn active">หน้าหลัก</button>
+            <button class="nav-btn">รายการ</button>
+            <button class="nav-btn">เคยดู</button>
+        </nav>
+
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="ค้นหาภาพยนตร์...">
+            <button id="search-btn">ค้นหา</button>
+        </div>
+
+        <div class="profile">
+            <img src="https://media1.tenor.com/m/Hh_rXuLj3jAAAAAC/hmph-anime-girl-tsundere-anime.gif" alt="Profile">
+        </div>
+
+    </header>
+
+
+    <!-- HERO BANNER -->
+    <main>
+
+        <!-- HERO BANNER -->
+        <section class="hero">
+            <!-- ภาพนิ่งเริ่มต้น -->
+            <img src="assets/img/banner/bleach02.png" class="hero-poster" alt="Hero Poster">
+
+            <video class="hero-video" id="hero-video" autoplay muted loop playsinline>
+                <source src="assets/video/bleach-hero.mp4" type="video/mp4">
+            </video>
+
+            <button class="sound-btn" id="sound-btn">
+                
+            </button>
+        
+        
+            <div class="hero-content">
+        
+                <h1>BLEACH</h1>
+        
+                <h2>เทพมรณะ</h2>
+        
+                <p>
+                    การเดินทางของ คุโรซากิ อิจิโกะ เด็กหนุ่มผู้ได้รับพลังยมทูตโดยบังเอิญ<br>
+                    ก่อนจะค้นพบความจริงว่าตัวเองคือศูนย์รวมสายเลือดของทุกเผ่าพันธุ์<br>และต้องก้าวขึ้นมาปกป้องสมดุลของทั้งสามโลก
+                </p>
+        
+                <button class="play-btn">
+                    เล่น
+                </button>
+        
+            </div>
+        
+            <div class="latest-label">
+                เพิ่มล่าสุด
+            </div>
+        
+        </section>
+
+
+        <!-- FAVORITE SECTION -->
+        <section class="movie-section">
+
+            <h2 class="section-title">ถูกใจคุณแน่</h2>
+
+            <div class="movie-wrapper">
+
+                <button class="slide-btn prev">&lt;</button>
+
+                <div class="movie-list" id="favorite-movies"></div>
+
+                <button class="slide-btn next">&gt;</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANIME SECTION -->
+        <section class="movie-section">
+
+            <h2 class="section-title">อนิเมะ</h2>
+
+            <div class="movie-wrapper">
+
+                <button class="slide-btn prev">&lt;</button>
+
+                <div class="movie-list" id="anime-movies"></div>
+
+                <button class="slide-btn next">&gt;</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SEARCH OVERLAY -->
+    <section class="search-overlay" id="search-overlay">
+
+        <div class="search-page">
+
+            <!-- HEADER -->
+            <div class="search-header">
+
+                <div>
+                    <h2>ผลการค้นหา</h2>
+                    <p id="search-result-count">ภาพยนตร์ทั้งหมด</p>
+                </div>
+
+                <button class="search-close" id="search-close">
+                    &times;
+                </button>
+
+            </div>
+
+            <!-- SEARCH RESULTS -->
+            <div class="search-results" id="search-results">
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div class="search-empty" id="search-empty">
+                <h3>ไม่พบภาพยนตร์</h3>
+                <p>ลองค้นหาด้วยชื่อเรื่องอื่น</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- EPISODE MODAL -->
+    <!-- EPISODE SELECTION MODAL -->
+    <section class="episode-overlay" id="episode-overlay">
+    
+        <div class="episode-modal">
+    
+            <!-- HEADER -->
+            <div class="episode-header">
+                <button class="episode-close" id="episode-close">
+                    &times;
+                </button>
+            </div>
+    
+            <!-- PREVIEW -->
+            <div class="episode-preview">
+    
+                <video id="episode-preview-video" poster="assets/img/banner/bleach02.png" loop playsinline preload="auto"
+                    muted>
+                </video>
+    
+                <div class="episode-preview-content">
+                    <h3 id="episode-preview-title">BLEACH</h3>
+    
+                    <p id="episode-preview-description">
+                        เลือกตอนที่ต้องการรับชม
+                    </p>
+                </div>
+    
+                <button class="episode-sound-btn" id="episode-sound-btn">
+                </button>
+    
+            </div>
+    
+            <!-- EPISODE LIST -->
+            <div class="episode-list-container">
+    
+                <h3 class="episode-list-heading">
+                    เลือกรับชมตอน
+                </h3>
+    
+                <div class="episode-list" id="episode-list">
+                </div>
+    
+            </div>
+    
+        </div>
+    
+    </section>
+
+    <!-- VIDEO PLAYER MODAL -->
+    <section class="player-overlay" id="player-overlay">
+
+        <div class="player-modal">
+
+            <!-- HEADER -->
+            <div class="player-header">
+                <button class="player-back-btn" id="player-back-btn">
+                    &#8592; กลับ
+                </button>
+
+                <h2 id="player-title">BLEACH</h2>
+            </div>
+
+            <!-- VIDEO -->
+            <div class="player-video-area">
+
+                <video id="player-video" playsinline preload="metadata">
+                </video>
+
+                <!-- VIDEO CONTROLS -->
+                <div class="player-controls">
+
+                    <div class="player-progress-container">
+                        <input type="range" id="player-progress" min="0" max="100" value="0">
+
+                        <div class="player-time">
+                            <span id="player-current-time">00:00</span>
+                            <span id="player-duration">00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="player-control-buttons">
+
+                        <button id="player-play-btn">▶</button>
+
+                        <button id="player-prev-btn">
+                            &#9194;
+                        </button>
+
+                        <span id="player-episode-title">
+                            ชื่อตอน
+                        </span>
+
+                        <button id="player-next-btn">
+                            &#9193;
+                        </button>
+
+                        <button id="player-episodes-btn">
+                            ตอน
+                        </button>
+
+                        <button id="player-fullscreen-btn">
+                            ⛶
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PLAYER EPISODE PANEL -->
+            <div class="player-episode-panel" id="player-episode-panel">
+            
+                <div class="player-episode-header">
+            
+                    <h3>เลือกรับชมตอน</h3>
+            
+                    <button id="player-episode-close">
+                        &times;
+                    </button>
+            
+                </div>
+            
+                <div class="player-episode-list" id="player-episode-list">
+                </div>
+            
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
