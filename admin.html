@@ -53,11 +53,9 @@
                     จัดการ Hero
                 </button>
 
-                <p class="menu-label">SYSTEM</p>
-
-                <button class="menu-item" data-page="data">
-                    <span>▣</span>
-                    จัดการข้อมูล
+                <button class="menu-item" data-page="media">
+                    <span>📁</span>
+                    Media Library
                 </button>
 
             </nav>
@@ -399,23 +397,98 @@
             </div>
 
 
+            <!-- MEDIA LIBRARY PAGE -->
+            <section class="admin-page" id="media-page">
+            
+                <div class="movies-header">
+                    <div>
+                        <h2>Media Library</h2>
+                        <p>จัดการและเรียกดูไฟล์ภาพและวิดีโอในโปรเจกต์</p>
+                    </div>
+                </div>
+            
+                <div id="media-library-content">
+                    <!-- JavaScript จะสร้างรายการไฟล์ตรงนี้ -->
+                </div>
+            
+            </section>
+
+
 
             <!-- HERO PAGE -->
             <section class="admin-page" id="hero-page">
-                <div class="page-placeholder">
-                    <h2>จัดการ Hero</h2>
-                    <p>ตั้งค่าภาพยนตร์หลักบนหน้าแรกได้จากส่วนนี้</p>
+            
+                <div class="page-header">
+                    <div>
+                        <h2>จัดการ Hero</h2>
+                        <p>ตั้งค่าภาพยนตร์หลักที่แสดงบนหน้าแรก</p>
+                    </div>
                 </div>
+            
+                <div class="hero-management">
+            
+                    <!-- HERO SETTINGS -->
+                    <div class="hero-settings">
+            
+                        <div class="form-group">
+                            <label for="hero-movie">เลือกภาพยนตร์</label>
+                            <select id="hero-movie">
+                                <option value="">กำลังโหลดรายการ...</option>
+                            </select>
+                        </div>
+            
+                        <div class="form-group">
+                            <label for="hero-subtitle">ชื่อรอง</label>
+                            <input type="text" id="hero-subtitle" placeholder="เช่น เทพมรณะ">
+                        </div>
+            
+                        <div class="form-group">
+                            <label for="hero-description">คำอธิบาย</label>
+                            <textarea id="hero-description" rows="5" placeholder="คำอธิบายที่จะแสดงบน Hero"></textarea>
+                        </div>
+            
+                        <div class="form-group">
+                            <label for="hero-banner">Path ภาพ Banner</label>
+                            <input type="text" id="hero-banner" placeholder="assets/img/banner/example.png">
+                        </div>
+            
+                        <div class="form-group">
+                            <label for="hero-video">Path วิดีโอ Hero</label>
+                            <input type="text" id="hero-video" placeholder="assets/video/example.mp4">
+                        </div>
+            
+                        <button type="button" id="hero-save-btn">
+                            บันทึกการตั้งค่า
+                        </button>
+            
+                    </div>
+            
+                    <!-- HERO PREVIEW -->
+                    <div class="hero-preview-container">
+            
+                        <h3>ตัวอย่าง Hero</h3>
+            
+                        <div class="hero-preview" id="hero-preview">
+            
+                            <div class="hero-preview-content">
+                                <h2 id="hero-preview-title">BLEACH</h2>
+                                <h3 id="hero-preview-subtitle">เทพมรณะ</h3>
+            
+                                <p id="hero-preview-description">
+                                    ตัวอย่างคำอธิบาย Hero
+                                </p>
+            
+                                <span>ปุ่มเล่น</span>
+                            </div>
+            
+                        </div>
+            
+                    </div>
+            
+                </div>
+            
             </section>
 
-
-            <!-- DATA PAGE -->
-            <section class="admin-page" id="data-page">
-                <div class="page-placeholder">
-                    <h2>จัดการข้อมูล</h2>
-                    <p>สำรองและนำเข้าข้อมูลเว็บไซต์ได้จากส่วนนี้</p>
-                </div>
-            </section>
 
         </main>
 
