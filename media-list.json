@@ -1,0 +1,31 @@
+{
+    "images": [
+        "assets/img/banner/bleach02.png",
+        "assets/img/banner/bleach01.jpg",
+        "assets/img/banner/Demon-Slayer.png",
+        "assets/img/banner/dragonball.png",
+        "assets/img/banner/Frieren.png",
+        "assets/img/banner/Haikyuu.png",
+        "assets/img/banner/iron-man.png",
+        "assets/img/banner/Jujutsu.png",
+        "assets/img/banner/Pursuit-of-Jade.png",
+        "assets/img/banner/Solo_Leveling.png",
+        "assets/img/banner/Spider-Man.png",
+        "assets/img/banner/spy.png",
+        "assets/img/banner/sao.png"
+    ],
+    "videos": [
+        "assets/video/bleach-hero.mp4",
+        "assets/video/Demon-Slayer-hero.mp4",
+        "assets/video/Dragonball-hero.mp4",
+        "assets/video/Frieren-hero.mp4",
+        "assets/video/Haikyuu-hero.mp4",
+        "assets/video/iron-man-hero.mp4",
+        "assets/video/Jujutsu-Kaisen-hero.mp4",
+        "assets/video/Pursuit-of-Jade-hero.mp4",
+        "assets/video/Solo-Leveling-hero.mp4",
+        "assets/video/Spider-Man-hero.mp4",
+        "assets/video/SPY-hero.mp4",
+        "assets/video/SAO-hero.mp4"
+    ]
+}
