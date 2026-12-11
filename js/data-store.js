@@ -39,7 +39,15 @@ function createDefaultData() {
 
     return {
         movies: movies,
-        heroTitle: "BLEACH"
+
+        heroTitle: "BLEACH",
+
+        hero: {
+            subtitle: movies["BLEACH"].heroSubtitle,
+            description: movies["BLEACH"].heroDescription,
+            banner: movies["BLEACH"].thumbnail,
+            video: movies["BLEACH"].preview
+        }
     };
 }
 
@@ -65,6 +73,21 @@ export function loadAppData() {
         // ตรวจสอบข้อมูลเบื้องต้น
         if (!data || !data.movies || typeof data.movies !== "object") {
             throw new Error("รูปแบบข้อมูลไม่ถูกต้อง");
+        }
+
+        // รองรับข้อมูล LocalStorage เวอร์ชันเก่า
+        if (!data.hero) {
+
+            const movie = data.movies[data.heroTitle] || {};
+
+            data.hero = {
+                subtitle: movie.heroSubtitle || movie.description || "",
+                description: movie.heroDescription || movie.description || "",
+                banner: movie.thumbnail || "",
+                video: movie.preview || ""
+            };
+
+            saveAppData(data);
         }
 
         return data;
@@ -127,6 +150,45 @@ export function updateHeroTitle(title) {
     }
 
     data.heroTitle = title;
+
+    return saveAppData(data);
+}
+
+
+// ดึงข้อมูล Hero ทั้งหมด
+export function getHero() {
+
+    const data = loadAppData();
+
+    const movie = data.movies[data.heroTitle];
+
+    return {
+        title: data.heroTitle,
+        subtitle: data.hero?.subtitle || "",
+        description: data.hero?.description || "",
+        banner: data.hero?.banner || movie?.thumbnail || "",
+        video: data.hero?.video || movie?.preview || ""
+    };
+}
+
+
+// บันทึกการตั้งค่า Hero
+export function updateHero(heroData) {
+
+    const data = loadAppData();
+
+    if (!data.movies[heroData.title]) {
+        return false;
+    }
+
+    data.heroTitle = heroData.title;
+
+    data.hero = {
+        subtitle: heroData.subtitle,
+        description: heroData.description,
+        banner: heroData.banner,
+        video: heroData.video
+    };
 
     return saveAppData(data);
 }

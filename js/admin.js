@@ -1,5 +1,11 @@
 
-import { loadAppData, saveAppData } from "./data-store.js";
+import {
+    loadAppData,
+    saveAppData,
+    getHero,
+    updateHero
+} from "./data-store.js";
+import { initMediaLibrary } from "./media-library.js";
 
 // ELEMENTS
 const menuItems = document.querySelectorAll(".menu-item");
@@ -309,9 +315,9 @@ movieForm.addEventListener("submit", event => {
 
     renderAdminMovies();
 
-    renderEpisodeMovieOptions(title);
+    renderHeroMovieOptions();
 
-    renderEpisodeMovieOptions();
+    renderEpisodeMovieOptions(title);
 
     loadDashboard();
 
@@ -380,6 +386,8 @@ movieList.addEventListener("click", event => {
         }
 
         renderAdminMovies();
+
+        renderHeroMovieOptions();
 
         loadDashboard();
 
@@ -810,10 +818,233 @@ episodeList.addEventListener("click", event => {
 });
 
 
+
+// ==========================================
+// HERO MANAGEMENT - LOAD DATA
+// ==========================================
+
+// ELEMENTS
+const heroMovieSelect = document.getElementById("hero-movie");
+
+const heroSubtitleInput = document.getElementById("hero-subtitle");
+const heroDescriptionInput = document.getElementById("hero-description");
+const heroBannerInput = document.getElementById("hero-banner");
+const heroVideoInput = document.getElementById("hero-video");
+
+// PREVIEW ELEMENTS
+const heroPreview = document.getElementById("hero-preview");
+const heroPreviewTitle = document.getElementById("hero-preview-title");
+const heroPreviewSubtitle = document.getElementById("hero-preview-subtitle");
+const heroPreviewDescription = document.getElementById("hero-preview-description");
+
+
+// โหลดรายชื่อภาพยนตร์ลง Select
+function renderHeroMovieOptions() {
+
+    const data = loadAppData();
+    const movieTitles = Object.keys(data.movies);
+
+    heroMovieSelect.innerHTML = "";
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "เลือกภาพยนตร์";
+
+    heroMovieSelect.appendChild(defaultOption);
+
+    movieTitles.forEach(title => {
+
+        const option = document.createElement("option");
+
+        option.value = title;
+        option.textContent = title;
+
+        heroMovieSelect.appendChild(option);
+
+    });
+
+    // เลือก Hero ปัจจุบัน
+    if (movieTitles.includes(data.heroTitle)) {
+
+        heroMovieSelect.value = data.heroTitle;
+
+    } else if (movieTitles.length > 0) {
+
+        heroMovieSelect.value = movieTitles[0];
+
+    }
+
+    loadHeroFields();
+
+}
+
+
+// โหลดข้อมูลของหนังที่เลือก
+
+// โหลดข้อมูลของหนังที่เลือก
+function loadHeroFields() {
+
+    const title = heroMovieSelect.value;
+    const data = loadAppData();
+
+    const movie = data.movies[title];
+
+    // ถ้าไม่มีหนังที่เลือก
+    if (!movie) {
+
+        heroSubtitleInput.value = "";
+        heroDescriptionInput.value = "";
+        heroBannerInput.value = "";
+        heroVideoInput.value = "";
+
+        heroPreviewTitle.textContent = "ยังไม่ได้เลือกภาพยนตร์";
+        heroPreviewSubtitle.textContent = "";
+        heroPreviewDescription.textContent = "";
+
+        heroPreview.style.backgroundImage = "";
+
+        return;
+    }
+
+    // ตรวจสอบว่าเป็น Hero ปัจจุบันหรือไม่
+    const isCurrentHero = title === data.heroTitle;
+
+    const hero = data.hero || {};
+
+    // ถ้าเป็น Hero ปัจจุบัน ให้ใช้ค่าที่เคยบันทึกไว้
+    // ถ้าเป็นเรื่องอื่น ให้ใช้ค่าเริ่มต้นของภาพยนตร์เรื่องนั้น
+    heroSubtitleInput.value = isCurrentHero
+        ? (hero.subtitle ?? movie.heroSubtitle ?? movie.description ?? "")
+        : (movie.heroSubtitle || movie.description || "");
+
+    heroDescriptionInput.value = isCurrentHero
+        ? (hero.description ?? movie.heroDescription ?? movie.description ?? "")
+        : (movie.heroDescription || movie.description || "");
+
+    heroBannerInput.value = isCurrentHero
+        ? (hero.banner ?? movie.thumbnail ?? "")
+        : (movie.thumbnail || "");
+
+    heroVideoInput.value = isCurrentHero
+        ? (hero.video ?? movie.preview ?? "")
+        : (movie.preview || "");
+
+    // อัปเดตตัวอย่าง
+    updateHeroPreview();
+
+}
+
+
+// อัปเดตตัวอย่าง Hero
+function updateHeroPreview() {
+
+    const title = heroMovieSelect.value;
+
+    if (!title) return;
+
+    heroPreviewTitle.textContent = title;
+
+    heroPreviewSubtitle.textContent =
+        heroSubtitleInput.value;
+
+    heroPreviewDescription.textContent =
+        heroDescriptionInput.value;
+
+    const banner = heroBannerInput.value.trim();
+
+    if (banner) {
+
+        heroPreview.style.backgroundImage =
+            `linear-gradient(90deg, #000 0%, rgba(0,0,0,0.65) 60%, transparent 100%), url("${banner}")`;
+
+        heroPreview.style.backgroundSize = "cover";
+        heroPreview.style.backgroundPosition = "center";
+
+    } else {
+
+        heroPreview.style.backgroundImage = "";
+
+    }
+
+}
+
+
+// เมื่อเลือกภาพยนตร์เรื่องอื่น
+heroMovieSelect.addEventListener("change", loadHeroFields);
+
+
+// อัปเดต Preview เมื่อแก้ไขข้อความหรือ Path
+[
+    heroSubtitleInput,
+    heroDescriptionInput,
+    heroBannerInput
+].forEach(input => {
+
+    input.addEventListener("input", updateHeroPreview);
+
+});
+
+
+// เริ่มต้นระบบ Hero
+renderHeroMovieOptions();
+
+
+// ==========================================
+// บันทึกการตั้งค่า Hero
+// ==========================================
+
+const heroSaveButton = document.getElementById("hero-save-btn");
+
+heroSaveButton.addEventListener("click", () => {
+
+    const title = heroMovieSelect.value;
+
+    // ตรวจสอบว่ามีการเลือกภาพยนตร์หรือยัง
+    if (!title) {
+
+        alert("กรุณาเลือกภาพยนตร์ก่อน");
+
+        return;
+    }
+
+    // ส่งข้อมูลไปบันทึก
+    const saved = updateHero({
+
+        title: title,
+        subtitle: heroSubtitleInput.value.trim(),
+        description: heroDescriptionInput.value.trim(),
+        banner: heroBannerInput.value.trim(),
+        video: heroVideoInput.value.trim()
+
+    });
+
+    if (!saved) {
+
+        alert("ไม่สามารถบันทึกการตั้งค่า Hero ได้");
+
+        return;
+    }
+
+    // อัปเดต Dashboard
+    loadDashboard();
+
+    alert("บันทึกการตั้งค่า Hero เรียบร้อยแล้ว");
+
+});
+
+
+renderEpisodeMovieOptions();
+
+
+
 // ==========================================
 // เริ่มต้นระบบจัดการตอน
 // ==========================================
 
 renderEpisodeMovieOptions();
+
+
+// เริ่มต้น Media Library
+initMediaLibrary();
 
 
